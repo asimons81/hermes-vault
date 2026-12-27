@@ -91,12 +91,12 @@ def diff_backups(current: dict, against: dict) -> list[DiffEntry]:
         else:
             ref = against_by_key[key]
             changes = []
-            for field in _CHANGE_FIELDS:
-                if cred.get(field) != ref.get(field):
+            for field_name in _CHANGE_FIELDS:
+                if cred.get(field_name) != ref.get(field_name):
                     changes.append({
-                        "field": field,
-                        "from": str(ref.get(field, "-")),
-                        "to": str(cred.get(field, "-")),
+                        "field": field_name,
+                        "from": str(ref.get(field_name, "-")),
+                        "to": str(cred.get(field_name, "-")),
                     })
             if changes:
                 entries.append(DiffEntry(
@@ -134,12 +134,12 @@ def diff_backups(current: dict, against: dict) -> list[DiffEntry]:
         else:
             ref = against_leases[lease_id]
             changes = []
-            for field in _LEASE_CHANGE_FIELDS:
-                if lease.get(field) != ref.get(field):
+            for field_name in _LEASE_CHANGE_FIELDS:
+                if lease.get(field_name) != ref.get(field_name):
                     changes.append({
-                        "field": field,
-                        "from": str(ref.get(field, "-")),
-                        "to": str(lease.get(field, "-")),
+                        "field": field_name,
+                        "from": str(ref.get(field_name, "-")),
+                        "to": str(lease.get(field_name, "-")),
                     })
             if changes:
                 entries.append(DiffEntry(
